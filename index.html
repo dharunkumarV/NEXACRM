@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="new_logo.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RORIRI Software Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="page-login">
+
+<!-- ═══════════════════ LOGIN PAGE ═══════════════════ -->
+<div id="loginPage" class="login-wrapper">
+  <div class="login-bg">
+    <div class="login-blob b1"></div>
+    <div class="login-blob b2"></div>
+    <div class="login-blob b3"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="roririlogoo-removebg-preview.png" class="logo-img" alt="Logo"/>
+    </div>
+    <h1 class="login-title">Welcome back</h1>
+    <p class="login-sub">Sign in to your admin workspace</p>
+    <div id="loginError" class="login-error hidden">Invalid credentials. Try again.</div>
+    <div class="field-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="admin@gmail.com" autocomplete="off"/>
+    </div>
+    <div class="field-group">
+      <label>Password</label>
+      <div class="password-wrap">
+        <input type="password" id="loginPassword" placeholder="•••••"/>
+        <button class="pwd-toggle" onclick="togglePassword('loginPassword',this)" tabindex="-1">👁</button>
+      </div>
+    </div>
+    <button class="btn-login" onclick="handleLogin()">Sign In →</button>
+    <p class="login-hint">Login: admin@gmail.com / admin</p>
+    <div class="login-divider">or</div>
+    <button class="btn-client-portal" onclick="showClientLoginPage()">👤 Client? Login Here →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ MAIN APP ═══════════════════ -->
+<div id="app" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="roririlogoo-removebg-preview.png" class="logo-img" alt="Logo"/>
+      <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+
+      <!-- MENU LABEL -->
+      <div class="nav-section-label">MENU</div>
+
+      <!-- Dashboard — single -->
+      <a class="nav-item" data-page="dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon">⬡</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+
+      <!-- Clients — single parent -->
+      <a class="nav-item" data-page="clients" onclick="navigate('clients')">
+        <span class="nav-icon">◉</span>
+        <span class="nav-text">Clients</span>
+        <span class="nav-badge" id="badgeClients" style="display:none"></span>
+      </a>
+
+      <!-- Enquiries — collapsible parent -->
+      <div class="nav-group">
+        <div class="nav-parent" onclick="toggleGroup('groupEnquiries')">
+          <span class="nav-icon">◐</span>
+          <span class="nav-text">Enquiries</span>
+          <span class="nav-badge" id="badgeEnquiries" style="display:none"></span>
+          <span class="nav-arrow" id="arrowEnquiries">›</span>
+        </div>
+        <div class="nav-children hidden" id="groupEnquiries">
+          <a class="nav-child" data-page="enquiries" onclick="navigate('enquiries')">
+            <span class="child-dot"></span>All Enquiries
+          </a>
+          <a class="nav-child" data-page="enquiryform" onclick="navigate('enquiryform')">
+            <span class="child-dot"></span>Enquiry Form
+          </a>
+        </div>
+      </div>
+
+      <!-- Projects — collapsible parent -->
+      <div class="nav-group">
+        <div class="nav-parent" onclick="toggleGroup('groupProjects')">
+          <span class="nav-icon">◫</span>
+          <span class="nav-text">Projects</span>
+          <span class="nav-arrow" id="arrowProjects">›</span>
+        </div>
+        <div class="nav-children hidden" id="groupProjects">
+          <a class="nav-child" data-page="timeline" onclick="navigate('timeline')">
+            <span class="child-dot"></span>Timeline
+          </a>
+          <a class="nav-child" data-page="documents" onclick="navigate('documents')">
+            <span class="child-dot"></span>Documents
+          </a>
+        </div>
+      </div>
+
+      <!-- Finance — collapsible parent -->
+      <div class="nav-group">
+        <div class="nav-parent" onclick="toggleGroup('groupFinance')">
+          <span class="nav-icon">◎</span>
+          <span class="nav-text">Finance</span>
+          <span class="nav-arrow" id="arrowFinance">›</span>
+        </div>
+        <div class="nav-children hidden" id="groupFinance">
+          <a class="nav-child" data-page="payments" onclick="navigate('payments')">
+            <span class="child-dot"></span>Payments
+          </a>
+          <a class="nav-child" data-page="invoice" onclick="navigate('invoice')">
+            <span class="child-dot"></span>Invoice
+          </a>
+          <a class="nav-child" data-page="ratings" onclick="navigate('ratings')">
+            <span class="child-dot"></span>Ratings
+          </a>
+        </div>
+      </div>
+
+      <!-- Communication — collapsible parent -->
+      <div class="nav-group">
+        <div class="nav-parent" onclick="toggleGroup('groupComm')">
+          <span class="nav-icon">◧</span>
+          <span class="nav-text">Communication</span>
+          <span class="nav-arrow" id="arrowComm">›</span>
+        </div>
+        <div class="nav-children hidden" id="groupComm">
+          <a class="nav-child" data-page="messages" onclick="navigate('messages')">
+            <span class="child-dot"></span>Messages
+            <span class="nav-badge" id="badgeMessages" style="display:none;margin-left:auto"></span>
+          </a>
+          <a class="nav-child" data-page="notes" onclick="navigate('notes')">
+            <span class="child-dot"></span>Notes
+          </a>
+        </div>
+      </div>
+
+      <!-- Activity — single -->
+      <a class="nav-item" data-page="activity" onclick="navigate('activity')">
+        <span class="nav-icon">◌</span>
+        <span class="nav-text">Activity</span>
+      </a>
+
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-name">Admin</div>
+          <div class="admin-role">Super Admin</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="handleLogout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+    <!-- TOP BAR -->
+    <!-- Loading Spinner -->
+    <div id="pageSpinner" class="page-spinner hidden">
+      <div class="spinner-ring"></div>
+      <div class="spinner-text">Loading...</div>
+    </div>
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <h2 class="page-title" id="pageTitle">Dashboard</h2>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbarDate"></span>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode">🌙</button>
+        <div class="notification-bell" title="Notifications">🔔<span class="notif-dot"></span></div>
+      </div>
+    </header>
+
+    <!-- ── DASHBOARD PAGE ── -->
+    <section id="page-dashboard" class="page active">
+      <div class="dash-welcome" id="dashWelcome">
+        <div class="dash-welcome-text">
+          <h2 class="dash-welcome-title">Welcome back, Admin 👋</h2>
+          <p class="dash-welcome-sub">Here's your business overview for today</p>
+        </div>
+        <div class="dash-welcome-date" id="dashDate"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card c1">
+          <div class="stat-icon">◉</div>
+          <div class="stat-label">Total Clients</div>
+          <div class="stat-value" id="statClients">0</div>
+          <div class="stat-trend">↑ All time</div>
+        </div>
+        <div class="stat-card c2">
+          <div class="stat-icon">◎</div>
+          <div class="stat-label">Total Revenue</div>
+          <div class="stat-value" id="statRevenue">₹0</div>
+          <div class="stat-trend">↑ Collected</div>
+        </div>
+        <div class="stat-card c3">
+          <div class="stat-icon">⚠</div>
+          <div class="stat-label">Pending Payments</div>
+          <div class="stat-value" id="statPending">₹0</div>
+          <div class="stat-trend">Due amount</div>
+        </div>
+        <div class="stat-card c4">
+          <div class="stat-icon">↻</div>
+          <div class="stat-label">Active Projects</div>
+          <div class="stat-value" id="statActive">0</div>
+          <div class="stat-trend">In Progress</div>
+        </div>
+      </div>
+
+      <!-- ── QUICK ACTIONS ── -->
+      <div class="quick-actions">
+        <button class="qa-btn" onclick="openClientModal()">
+          <span class="qa-icon">＋</span>
+          <span>Add Client</span>
+        </button>
+        <button class="qa-btn" onclick="openEnquiryModal()">
+          <span class="qa-icon">◐</span>
+          <span>Add Enquiry</span>
+        </button>
+        <button class="qa-btn" onclick="exportCSV()">
+          <span class="qa-icon">⬇</span>
+          <span>Export CSV</span>
+        </button>
+        <button class="qa-btn" onclick="navigate('messages')">
+          <span class="qa-icon">◫</span>
+          <span>Messages</span>
+        </button>
+      </div>
+
+      <!-- ── CHARTS ROW ── -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-card-title">💰 Revenue Overview</div>
+          <canvas id="revenueChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title">📁 Project Status</div>
+          <canvas id="statusChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title">💳 Payment Status</div>
+          <canvas id="paymentChart" height="200"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CLIENTS PAGE ── -->
+    <section id="page-clients" class="page">
+      <div class="page-actions">
+        <div class="search-wrap">
+          <input type="text" id="clientSearch" placeholder="🔍 Search clients…" oninput="filterClients()"/>
+          <select id="clientFilter" onchange="filterClients()">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select id="paymentFilter" onchange="filterClients()">
+            <option value="">All Payments</option>
+            <option value="Paid">Paid</option>
+            <option value="Partial">Partial</option>
+            <option value="Due">Due</option>
+          </select>
+        </div>
+        <div class="action-btns">
+          <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
+          <button class="btn-primary" onclick="openClientModal()">+ Add Client</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="clientsTable">
+          <thead>
+            <tr>
+              <th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="clientsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── PAYMENTS PAGE ── -->
+    <section id="page-payments" class="page">
+      <div class="payments-summary" id="paymentsSummary"></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>#</th><th>Client</th><th>Project</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="paymentsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── DOCUMENTS PAGE ── -->
+    <section id="page-documents" class="page">
+      <div class="page-actions">
+        <h3 style="color:var(--text-primary)">Client Documents (PRD / Contracts)</h3>
+        <button class="btn-primary" onclick="openDocModal()">+ Upload Document</button>
+      </div>
+      <div class="doc-grid" id="docGrid"></div>
+    </section>
+
+    <!-- ── NOTES PAGE ── -->
+    <section id="page-notes" class="page">
+      <div class="page-actions">
+        <h3 style="color:var(--text-primary)">Client Notes</h3>
+        <button class="btn-primary" onclick="openNoteModal()">+ Add Note</button>
+      </div>
+      <div class="notes-container" id="notesContainer"></div>
+    </section>
+
+    <!-- ── ENQUIRIES PAGE ── -->
+    <section id="page-enquiries" class="page">
+      <div class="page-actions">
+        <h3 style="color:var(--text-primary)">📋 Enquiries</h3>
+        <button class="btn-primary" onclick="openEnquiryModal()">+ Add Enquiry</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Service</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="enquiriesTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── MESSAGES PAGE ── -->
+    <section id="page-messages" class="page">
+      <div class="messages-layout">
+        <!-- Client List -->
+        <div class="msg-sidebar">
+          <div class="msg-sidebar-title">💬 Conversations</div>
+          <div class="msg-client-list" id="msgClientList"></div>
+        </div>
+        <!-- Chat Area -->
+        <div class="msg-chat-area" id="msgChatArea">
+          <div class="msg-empty-state">
+            <div style="font-size:3rem;opacity:0.3">💬</div>
+            <div style="color:var(--text-muted);margin-top:10px">Select a client to view messages</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ACTIVITY PAGE ── -->
+    <section id="page-activity" class="page">
+      <div class="activity-full" id="activityFull"></div>
+    </section>
+
+    <!-- ── INVOICE PAGE ── -->
+    <section id="page-invoice" class="page">
+      <div class="page-actions">
+        <h3 style="color:var(--text-primary)">🧾 Invoice Generator</h3>
+      </div>
+      <div class="invoice-layout">
+        <!-- Generator Form -->
+        <div class="invoice-form-card">
+          <div class="invoice-form-title">Generate Invoice</div>
+          <div class="field-group">
+            <label>Select Client</label>
+            <select id="invClientId" onchange="previewInvoice()"></select>
+          </div>
+          <div class="field-group">
+            <label>Invoice Number</label>
+            <input type="text" id="invNumber" placeholder="INV-001"/>
+          </div>
+          <div class="field-group">
+            <label>Invoice Date</label>
+            <input type="date" id="invDate"/>
+          </div>
+          <div class="field-group">
+            <label>Due Date</label>
+            <input type="date" id="invDueDate"/>
+          </div>
+          <div class="field-group">
+            <label>Notes / Terms</label>
+            <textarea id="invNotes" rows="3" placeholder="Payment due within 30 days..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:8px" onclick="downloadInvoice()">⬇ Download Invoice PDF</button>
+        </div>
+        <!-- Preview -->
+        <div class="invoice-preview" id="invoicePreview">
+          <div class="inv-preview-empty">Select a client to preview invoice</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TIMELINE PAGE ── -->
+    <section id="page-timeline" class="page">
+      <div class="page-actions">
+        <h3 style="color:var(--text-primary)">📅 Project Timelines</h3>
+      </div>
+      <div class="timeline-client-select">
+        <select id="timelineClientId" onchange="loadTimeline()" style="min-width:260px;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-primary);padding:10px 14px;border-radius:var(--radius-sm);outline:none;">
+          <option value="">-- Select a Client --</option>
+        </select>
+        <button class="btn-primary" onclick="addMilestone()">+ Add Milestone</button>
+      </div>
+      <div id="timelineContent" style="margin-top:24px"></div>
+    </section>
+
+    <!-- ── RATINGS PAGE ── -->
+    <section id="page-ratings" class="page">
+      <div class="page-actions">
+        <h3 style="color:var(--text-primary)">⭐ Client Ratings & Feedback</h3>
+      </div>
+      <div class="ratings-summary" id="ratingsSummary"></div>
+      <div class="ratings-grid" id="ratingsGrid"></div>
+    </section>
+
+    <!-- ── PUBLIC ENQUIRY FORM PAGE ── -->
+    <section id="page-enquiryform" class="page">
+      <div class="page-actions">
+        <h3 style="color:var(--text-primary)">🌐 Public Enquiry Form</h3>
+        <button class="btn-export" onclick="copyEnquiryLink()">📋 Copy Form Link</button>
+      </div>
+      <div class="enq-form-layout">
+        <!-- Preview of public form -->
+        <div class="enq-form-preview">
+          <div class="enq-form-preview-label">📱 Form Preview (What clients see)</div>
+          <div class="public-enq-form">
+            <div class="public-enq-title">Get In Touch With Us</div>
+            <div class="public-enq-sub">Fill the form below and we'll get back to you within 24 hours</div>
+            <div class="field-group"><label>Full Name *</label><input type="text" placeholder="Your full name"/></div>
+            <div class="field-group"><label>Phone *</label><input type="text" placeholder="+91 98765 43210"/></div>
+            <div class="field-group"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+            <div class="field-group"><label>Service Needed</label>
+              <select><option>Website Development</option><option>Mobile App</option><option>ERP Software</option><option>Digital Marketing</option><option>Other</option></select>
+            </div>
+            <div class="field-group"><label>Message</label><textarea rows="3" placeholder="Tell us about your requirement..."></textarea></div>
+            <button class="btn-primary" style="width:100%" onclick="submitPublicEnquiry()">Submit Enquiry →</button>
+          </div>
+        </div>
+        <!-- Received enquiries -->
+        <div class="enq-received">
+          <div class="enq-received-title">📥 Received Enquiries</div>
+          <div id="publicEnqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CLIENT PROFILE PAGE ── -->
+    <section id="page-clientprofile" class="page">
+      <!-- Back Bar -->
+      <div class="profile-topbar">
+        <button class="btn-back" onclick="navigate('clients')">← Back to Clients</button>
+        <div class="profile-actions">
+          <button class="btn-ghost" onclick="printClientProfile()" style="padding:9px 16px;font-size:0.85rem">🖨️ Print</button>
+          <button class="btn-primary" onclick="editCurrentClient()">✏️ Edit Client</button>
+          <button class="btn-delete-sm" onclick="deleteCurrentClient()">🗑️ Delete</button>
+        </div>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="profile-hero">
+        <div class="profile-avatar" id="profileAvatar">A</div>
+        <div class="profile-hero-info">
+          <h2 class="profile-name" id="profileName">—</h2>
+          <div class="profile-company" id="profileCompany">—</div>
+          <div class="profile-badges">
+            <span id="profileStatusBadge"></span>
+            <span id="profilePayBadge"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="profile-stats" id="profileStats"></div>
+
+      <!-- Content Grid -->
+      <div class="profile-grid">
+
+        <!-- Left Column -->
+        <div class="profile-col">
+
+          <!-- Personal Info -->
+          <div class="profile-card">
+            <div class="profile-card-title">👤 Personal Info</div>
+            <div class="profile-info-list" id="profileInfoList"></div>
+          </div>
+
+          <!-- Project Info -->
+          <div class="profile-card">
+            <div class="profile-card-title">📁 Project Details</div>
+            <div class="profile-info-list" id="profileProjectList"></div>
+            <div class="profile-progress-wrap">
+              <div class="profile-progress-label">
+                <span>Payment Progress</span>
+                <span id="profileProgressPct">0%</span>
+              </div>
+              <div class="profile-progress-track">
+                <div class="profile-progress-fill" id="profileProgressFill"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="profile-col">
+
+          <!-- Notes -->
+          <div class="profile-card">
+            <div class="profile-card-title" style="display:flex;justify-content:space-between;align-items:center;">
+              <span>📝 Notes</span>
+              <button class="btn-sm" onclick="openNoteForClient()">+ Add</button>
+            </div>
+            <div class="profile-notes-list" id="profileNotesList"></div>
+          </div>
+
+          <!-- Documents -->
+          <div class="profile-card">
+            <div class="profile-card-title" style="display:flex;justify-content:space-between;align-items:center;">
+              <span>📄 Documents</span>
+              <button class="btn-sm" onclick="openDocForClient()">+ Upload</button>
+            </div>
+            <div class="profile-docs-list" id="profileDocsList"></div>
+          </div>
+
+          <!-- Activity -->
+          <div class="profile-card">
+            <div class="profile-card-title">🕐 Recent Activity</div>
+            <div class="profile-activity-list" id="profileActivityList"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ═══════════════════ CLIENT PORTAL ═══════════════════ -->
+<div id="clientPortal" class="hidden">
+
+  <!-- CLIENT TOPBAR -->
+  <header class="client-topbar">
+    <div class="client-topbar-left">
+      <img src="logo.png" class="logo-img" alt="Logo" onerror="this.style.display='none'"/>
+      <span class="client-portal-label">Client Portal</span>
+    </div>
+    <div class="client-topbar-right">
+      <span class="client-welcome" id="clientWelcomeName">Welcome!</span>
+      <button class="btn-rate" onclick="openRatingModal()">⭐ Rate Us</button>
+      <button class="btn-logout" onclick="handleClientLogout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- CLIENT DASHBOARD CONTENT -->
+  <div class="client-dashboard">
+
+    <!-- Hero -->
+    <div class="profile-hero" style="margin-bottom:20px">
+      <div class="profile-avatar" id="clientPortalAvatar">C</div>
+      <div class="profile-hero-info">
+        <h2 class="profile-name" id="clientPortalName">—</h2>
+        <div class="profile-company" id="clientPortalCompany">—</div>
+        <div class="profile-badges">
+          <span id="clientPortalStatus"></span>
+          <span id="clientPortalPayment"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="profile-stats" id="clientPortalStats"></div>
+
+    <!-- Grid -->
+    <div class="profile-grid">
+      <div class="profile-col">
+
+        <div class="profile-card">
+          <div class="profile-card-title">👤 My Information</div>
+          <div id="clientPortalInfo"></div>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-card-title">📁 My Project</div>
+          <div id="clientPortalProject"></div>
+          <div class="profile-progress-wrap">
+            <div class="profile-progress-label">
+              <span>Payment Progress</span>
+              <span id="clientPortalPct">0%</span>
+            </div>
+            <div class="profile-progress-track">
+              <div class="profile-progress-fill" id="clientPortalBar"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="profile-col">
+
+        <div class="profile-card">
+          <div class="profile-card-title">📝 My Notes</div>
+          <div id="clientPortalNotes"></div>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-card-title">📄 My Documents</div>
+          <div id="clientPortalDocs"></div>
+        </div>
+
+        <!-- Client Messaging -->
+        <div class="profile-card">
+          <div class="profile-card-title">💬 Messages with Team</div>
+          <div class="client-msg-body" id="clientMsgBody"></div>
+          <div class="client-msg-input">
+            <input type="text" id="clientMsgInput" placeholder="Type a message…" onkeypress="if(event.key==='Enter')sendClientMessage()"/>
+            <button class="btn-send" onclick="sendClientMessage()">➤</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CLIENT LOGIN PAGE ═══════════════════ -->
+<div id="clientLoginPage" class="login-wrapper hidden">
+  <div class="login-bg">
+    <div class="login-blob b1"></div>
+    <div class="login-blob b2"></div>
+    <div class="login-blob b3"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="logo.png" class="logo-img" alt="Logo" onerror="this.style.display='none'"/>
+    </div>
+    <div class="client-portal-badge">🔐 Client Portal</div>
+    <h1 class="login-title">Client Login</h1>
+    <p class="login-sub">Sign in to view your project details</p>
+    <div id="clientLoginError" class="login-error hidden">Invalid credentials.</div>
+    <div class="field-group">
+      <label>Username</label>
+      <input type="text" id="clientLoginUsername" placeholder="e.g. arjun" autocomplete="off"/>
+    </div>
+    <div class="field-group">
+      <label>Password</label>
+      <div class="password-wrap">
+        <input type="password" id="clientLoginPassword" placeholder="••••••••"/>
+        <button class="pwd-toggle" onclick="togglePassword('clientLoginPassword',this)" tabindex="-1">👁</button>
+      </div>
+    </div>
+    <button class="btn-login" onclick="handleClientLogin()">Sign In →</button>
+    <p class="login-hint" style="cursor:pointer;text-decoration:underline;margin-top:12px" onclick="showAdminLogin()">← Admin Login</p>
+  </div>
+</div>
+
+<!-- Enquiry Modal -->
+<div class="modal-overlay hidden" id="enquiryModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>Add Enquiry</h3>
+      <button class="modal-close" onclick="closeEnquiryModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field-group">
+          <label>Full Name *</label>
+          <input type="text" id="eqName" placeholder="John Doe"/>
+        </div>
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" id="eqEmail" placeholder="john@email.com"/>
+        </div>
+        <div class="field-group">
+          <label>Phone *</label>
+          <input type="text" id="eqPhone" placeholder="+91 98765 43210"/>
+        </div>
+        <div class="field-group">
+          <label>Service Needed</label>
+          <input type="text" id="eqService" placeholder="e.g. Website Development"/>
+        </div>
+        <div class="field-group">
+          <label>Status</label>
+          <select id="eqStatus">
+            <option>New</option>
+            <option>Contacted</option>
+            <option>Converted</option>
+            <option>Closed</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group" style="margin-top:8px">
+        <label>Message</label>
+        <textarea id="eqMessage" rows="3" placeholder="What are they looking for?"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeEnquiryModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveEnquiry()">Save Enquiry</button>
+    </div>
+  </div>
+</div>
+
+<!-- Client Modal -->
+<div class="modal-overlay hidden" id="clientModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="clientModalTitle">Add New Client</h3>
+      <button class="modal-close" onclick="closeClientModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="clientId"/>
+      <div class="form-grid">
+        <div class="field-group">
+          <label>Full Name *</label>
+          <input type="text" id="fName" placeholder="John Doe"/>
+        </div>
+        <div class="field-group">
+          <label>Email *</label>
+          <input type="email" id="fEmail" placeholder="john@company.com"/>
+        </div>
+        <div class="field-group">
+          <label>Phone</label>
+          <input type="text" id="fPhone" placeholder="+91 98765 43210"/>
+        </div>
+        <div class="field-group">
+          <label>Company Name</label>
+          <input type="text" id="fCompany" placeholder="ACME Corp"/>
+        </div>
+        <div class="field-group">
+          <label>Project Name</label>
+          <input type="text" id="fProject" placeholder="E-Commerce Website"/>
+        </div>
+        <div class="field-group">
+          <label>Project Status</label>
+          <select id="fProjectStatus">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Quotation Amount (₹)</label>
+          <input type="number" id="fQuotation" placeholder="50000"/>
+        </div>
+        <div class="field-group">
+          <label>Paid Amount (₹)</label>
+          <input type="number" id="fPaid" placeholder="25000"/>
+        </div>
+        <div class="field-group">
+          <label>Payment Status</label>
+          <select id="fPaymentStatus">
+            <option>Due</option>
+            <option>Partial</option>
+            <option>Paid</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Client Username</label>
+          <input type="text" id="fUsername" placeholder="e.g. arjun"/>
+        </div>
+        <div class="field-group">
+          <label>Client Password</label>
+          <input type="text" id="fClientPassword" placeholder="e.g. arjun123"/>
+        </div>
+      </div>
+      <div class="client-cred-hint">
+        🔑 These credentials let the client log in and view their own dashboard
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeClientModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveClient()">Save Client</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Update Modal -->
+<div class="modal-overlay hidden" id="paymentModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>Update Payment</h3>
+      <button class="modal-close" onclick="closePaymentModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="payClientId"/>
+      <div class="field-group">
+        <label>Paid Amount (₹)</label>
+        <input type="number" id="payPaidAmount" placeholder="Enter paid amount"/>
+      </div>
+      <div class="field-group">
+        <label>Payment Status</label>
+        <select id="payStatus">
+          <option>Due</option><option>Partial</option><option>Paid</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closePaymentModal()">Cancel</button>
+      <button class="btn-primary" onclick="savePayment()">Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- Document Upload Modal -->
+<div class="modal-overlay hidden" id="docModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>Upload Document</h3>
+      <button class="modal-close" onclick="closeDocModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label>Select Client</label>
+        <select id="docClientId"></select>
+      </div>
+      <div class="field-group">
+        <label>Document Title</label>
+        <input type="text" id="docTitle" placeholder="e.g. PRD v1.0"/>
+      </div>
+      <div class="field-group">
+        <label>File (PDF/DOC)</label>
+        <div class="file-drop" id="fileDrop" onclick="document.getElementById('docFile').click()">
+          <span id="fileDropLabel">📎 Click to select file</span>
+          <input type="file" id="docFile" accept=".pdf,.doc,.docx" style="display:none" onchange="onFileSelect(event)"/>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeDocModal()">Cancel</button>
+      <button class="btn-primary" onclick="uploadDoc()">Upload</button>
+    </div>
+  </div>
+</div>
+
+<!-- Note Modal -->
+<div class="modal-overlay hidden" id="noteModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>Add Note</h3>
+      <button class="modal-close" onclick="closeNoteModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label>Select Client</label>
+        <select id="noteClientId"></select>
+      </div>
+      <div class="field-group">
+        <label>Note</label>
+        <textarea id="noteText" rows="4" placeholder="Write your note here…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeNoteModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- Client View Modal -->
+<div class="modal-overlay hidden" id="viewModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>Client Details</h3>
+      <button class="modal-close" onclick="closeViewModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="view-grid">
+        <div class="view-row">
+          <div class="view-label">Full Name</div>
+          <div class="view-value" id="vName">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Email</div>
+          <div class="view-value" id="vEmail">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Phone</div>
+          <div class="view-value" id="vPhone">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Company</div>
+          <div class="view-value" id="vCompany">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Project</div>
+          <div class="view-value" id="vProject">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Project Status</div>
+          <div class="view-value" id="vProjectStatus">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Quotation Amount</div>
+          <div class="view-value" id="vQuotation">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Paid Amount</div>
+          <div class="view-value" id="vPaid">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Remaining</div>
+          <div class="view-value" id="vRemaining">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Payment Status</div>
+          <div class="view-value" id="vPaymentStatus">—</div>
+        </div>
+        <div class="view-row">
+          <div class="view-label">Client Since</div>
+          <div class="view-value" id="vCreated">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeViewModal()">Close</button>
+      <button class="btn-edit" style="padding:10px 20px;font-size:0.88rem;" onclick="editFromView()">✎ Edit Client</button>
+      <button class="btn-delete" style="padding:10px 20px;font-size:0.88rem;" onclick="deleteFromView()">✕ Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Milestone Modal -->
+<div class="modal-overlay hidden" id="milestoneModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>Add Milestone</h3>
+      <button class="modal-close" onclick="closeMilestoneModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label>Milestone Title *</label>
+        <input type="text" id="msTitle" placeholder="e.g. Design Completed"/>
+      </div>
+      <div class="field-group">
+        <label>Date</label>
+        <input type="date" id="msDate"/>
+      </div>
+      <div class="field-group">
+        <label>Status</label>
+        <select id="msStatus">
+          <option>Completed</option>
+          <option>In Progress</option>
+          <option>Pending</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Description</label>
+        <textarea id="msDesc" rows="2" placeholder="Optional notes..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeMilestoneModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveMilestone()">Add Milestone</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rating Modal (shown to clients) -->
+<div class="modal-overlay hidden" id="ratingModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>⭐ Rate Our Service</h3>
+      <button class="modal-close" onclick="closeRatingModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="rating-stars-input" id="ratingStarsInput">
+        <span class="star-input" data-val="1" onclick="setRating(1)">★</span>
+        <span class="star-input" data-val="2" onclick="setRating(2)">★</span>
+        <span class="star-input" data-val="3" onclick="setRating(3)">★</span>
+        <span class="star-input" data-val="4" onclick="setRating(4)">★</span>
+        <span class="star-input" data-val="5" onclick="setRating(5)">★</span>
+      </div>
+      <div class="field-group" style="margin-top:16px">
+        <label>Your Feedback</label>
+        <textarea id="ratingFeedback" rows="3" placeholder="Tell us about your experience..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeRatingModal()">Cancel</button>
+      <button class="btn-primary" onclick="submitRating()">Submit Rating</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
